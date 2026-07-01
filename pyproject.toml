@@ -1,0 +1,25 @@
+[project]
+name = "hello-holoview"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Hypercube data explorer — HoloViews + Panel"
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[tool.pixi.dependencies]
+python = ">=3.11"
+numpy = ">=1.26"
+xarray = ">=2024.1"
+zarr = ">=2.18,<3"
+holoviews = ">=1.18"
+panel = ">=1.4"
+plotly = ">=5.20"
+scipy = ">=1.12"
+bokeh = ">=3.4"
+numcodecs = ">=0.12"
+
+[tool.pixi.tasks]
+generate = "python generate_data.py"
+serve = "panel serve app.py --show --autoreload"
